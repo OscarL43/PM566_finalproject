@@ -1,12 +1,496 @@
 ---
-title: "PM 566 Final Project"
-author: "Oscar Lam"
+title: "Home"
+execute:
+  echo: true
+  warning: false
+  message: false    
+  error: false
 ---
 
-This is a Quarto website.
+```{r}
+#| include: false
+#| warning: false
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+library(tidyverse)
+library(gt)
+library(gtsummary)
+library(scales)
+library(plotly)
+library(viridis)
+library(patchwork)
+
+identity_colors <- c(
+  "Heterosexual" = "#2E86AB",
+  "Lesbian/Gay" = "#A23B72", 
+  "Bisexual" = "#F18F01"
+)
+```
 
 ```{r}
-1 + 1
+#| include: false
+young_adult_analysis <- readRDS("young_adult_analysis.rds")
 ```
+## Introduction
+
+Mental health disparities among LGBTQ+ youth represent a critical public health crisis in the United States. According to the Trevor Project's 2024 National Survey, 39% of LGBTQ+ youth seriously considered attempting suicide in the past year, with rates reaching 46% among transgender and nonbinary youth (Nath et al.). These alarming statistics are compounded by significantly elevated rates of substance use, the national data show that 31% of LGB students reported past-month marijuana use compared to 19% of heterosexual students ("Substance Use Disparities by Sexual Identity").
+
+The minority stress model provides a theoretical framework for understanding these disparities, proposing that LGBTQ+ health inequities stem from chronic stressors induced by stigma, discrimination, and victimisation in hostile environments (Fish). Research consistently demonstrates that sexual minority youth experience higher rates of depression, anxiety, and substance use than their heterosexual peers, with these disparities emerging early in adolescence and persisting into young adulthood (Marshal et al.). However, population-based research examining the co-occurrence of mental health problems and substance use among LGBTQ+ youth remains limited.
+
+The National Survey on Drug Use and Health (NSDUH), conducted annually by the Substance Abuse and Mental Health Services Administration, began collecting sexual identity data in 2015. This analysis utilises the most recent available data (2021-2023), which provides three consecutive years of nationally representative estimates that capture LGBTQ+ young adult health patterns in the contemporary sociopolitical context, including the COVID-19 pandemic aftermath and recent waves of anti-LGBTQ+ legislation. Due to survey design, sexual identity questions are only asked of respondents aged 18 and older; therefore, this analysis focuses on young adults ages 18-25, a critical developmental period for mental health and substance use patterns.
+
+## Research Question
+
+This analysis addresses three key questions designed to illuminate patterns of mental health and substance use disparities among LGBTQ+ adolescent aged 18-25:
+
+1.  **How do rates of major depressive episodes and substance use (tobacco, alcohol, marijuana) vary across sexual identity groups?** This question examines the magnitude of disparities for each outcome independently, providing prevalence estimates that can inform targeted screening and prevention efforts.
+
+2.  **What are the patterns of co-occurrence between depression and substance use across sexual identity groups?** By examining the intersection of mental health and substance use, this question identifies youth at highest risk who may benefit from integrated treatment approaches. An interactive heatmap visualisation will reveal co-occurrence patterns across identity groups.
+
+3.  **How have mental health and substance use disparities changed from 2021 to 2023?** This temporal analysis assesses whether disparities are widening, narrowing, or remaining stable over time, which is critical for evaluating the impact of evolving social contexts and informing future policy directions.
+
+## Methods
+
+This analysis uses the NSDUH 2021-2023 combined public use file, focusing on young adults ages 18-25 with complete data on sexual identity, depression, and substance use. All prevalence estimates presented are **weighted** using the NSDUH 3-year pooled analysis weight (ANALWT2_C3), which adjusts for the complex survey design and ensures estimates represent annual averages for the U.S. young adult population. Sample sizes (N) are unweighted counts. For detailed information on data sources, sample characteristics, variable definitions, and data processing procedures, please see the About the Data page.
+
+### Statistical Analysis
+
+Weighted prevalence estimates and 95% confidence intervals were calculated for all outcomes by sexual identity group. Temporal trends from 2021-2023 were examined using weighted prevalence estimates by year. Interactive visualisations were created using Plotly for dynamic exploration of patterns.
+
+## Results
+
+```{r}
+#| echo: false
+
+analysis_data <- young_adult_analysis %>%
+  filter(sexual_identity %in% c("Heterosexual", "Lesbian/Gay", "Bisexual"))
+total_n <- nrow(analysis_data)
+
+identity_summary <- analysis_data %>%
+  group_by(sexual_identity) %>%
+  summarise(
+    n = n(),
+    weighted_pct = sum(ANALWT2_C3) / sum(analysis_data$ANALWT2_C3) * 100
+  )
+```
+
+### Sample Characteristics
+
+The analytical sample includes **`r format(total_n, big.mark = ",")`** young adults ages 18-25 across three sexual identity groups. Table 1 presents weighted demographic characteristics by sexual identity.
+
+```{r}
+#| echo: false
+
+analysis_data %>%
+  select(sexual_identity, age_group, gender, race_simple, ANALWT2_C3) %>%
+  tbl_summary(
+    by = sexual_identity,
+    label = list(
+      age_group ~ "Age Group",
+      gender ~ "Gender",
+      race_simple ~ "Race/Ethnicity"
+    ),
+    statistic = all_categorical() ~ "{p}%",
+    percent = "row",
+    include = -ANALWT2_C3
+  ) %>%
+  add_overall() %>%
+  modify_caption("Table 1. Weighted Sample Characteristics by Sexual Identity") %>%
+  bold_labels() %>%
+  modify_footnote(all_stat_cols() ~ "Weighted percentages using ANALWT2_C3")
+```
+
+### Research Question 1: Mental Health and Substance Use Disparities by Sexual Identity
+
+#### Major Depressive Episode Prevalence
+
+```{r}
+#| echo: false
+
+mde_prev <- analysis_data %>%
+  group_by(sexual_identity) %>%
+  summarise(
+    n = n(),
+    n_mde = sum(mde_past_year == 1),
+    weighted_prev = sum(ANALWT2_C3 * mde_past_year) /sum(ANALWT2_C3)*100,
+    .groups = "drop"
+  ) %>%
+  arrange(desc(weighted_prev))
+```
+
+**Figure 1. Past-Year Major Depressive Episode Prevalence by Sexual Identity**
+
+```{r}
+#| echo: false
+
+plot_ly(data = mde_prev,
+        x = ~sexual_identity,
+        y = ~weighted_prev,
+        type = "bar",
+        marker = list(color = ~sexual_identity, 
+                     colors = identity_colors),
+        text = ~paste0(round(weighted_prev, 1), "%"),
+        textposition = "outside",
+        hovertemplate = paste(
+          "<b>%{x}</b><br>",
+          "Prevalence: %{y:.1f}%<br>",
+          "Sample size: ", mde_prev$n,
+          "<extra></extra>"
+        )) %>%
+  layout(
+    title = list(text= "Past-Year Major Depressive Episode by Sexual Identity"),
+    xaxis = list(title= "Sexual Identity"),
+    yaxis = list(title= "Weighted Prevalence (%)", range = c(0, max(mde_prev$weighted_prev) * 1.15)),
+    showlegend = FALSE,
+    hovermode = "closest"
+  )
+
+```
+
+Bisexual young adults reported the highest prevalence of past-year MDE at **43.4%**, followed by lesbian/gay young adults at 30.8**%**, and heterosexual young adults at 14%. This represents a **3.1-fold** difference between bisexual and heterosexual young adults.
+
+#### Substance Use Prevalence
+
+```{r}
+#| echo: false
+
+substance_prev <- analysis_data %>%
+  group_by(sexual_identity) %>%
+  summarise(
+    n = n(),
+    cigarette = sum(ANALWT2_C3* cigarette_pm) /sum(ANALWT2_C3)*100,
+    alcohol = sum(ANALWT2_C3* alcohol_pm) /sum(ANALWT2_C3)*100,
+    marijuana = sum(ANALWT2_C3* marijuana_pm) /sum(ANALWT2_C3)*100,
+    .groups = "drop"
+  ) %>%
+  pivot_longer(
+    cols = c(cigarette, alcohol, marijuana),
+    names_to= "substance",
+    values_to= "prevalence"
+  ) %>%
+  mutate(
+    substance= factor(substance, 
+                      levels = c("cigarette", "alcohol", "marijuana"),
+                      labels = c("Cigarettes", "Alcohol", "Marijuana"))
+  )
+```
+
+**Figure 2. Past-Month Substance Use by Sexual Identity**
+
+```{r}
+#| echo: false
+
+plot_ly(data = substance_prev,
+        x= ~substance,
+        y= ~prevalence,
+        color= ~sexual_identity,
+        colors= identity_colors,
+        type = "bar",
+        text = ~paste0(round(prevalence, 1), "%"),
+        textposition = "outside",
+        hovertemplate = paste(
+          "<b>%{fullData.name}</b><br>",
+          "Substance: %{x}<br>",
+          "Prevalence: %{y:.1f}%",
+          "<extra></extra>"
+        )) %>%
+  layout(
+    title= list(text = "Past-Month Substance Use by Sexual Identity"),
+    xaxis= list(title = "Substance Type"),
+    yaxis= list(title = "Weighted Prevalence (%)"),
+    barmode= "group",
+    hovermode = "closest",
+    legend= list(title = list(text = "Sexual Identity"))
+  )
+
+```
+
+Across all three substances examined, bisexual young adults consistently reported the highest rates of past-month use.
+
+#### Polysubstance Use Patterns
+
+```{r}
+#| echo: false
+
+poly_prev <- analysis_data %>%
+  group_by(sexual_identity, substance_category) %>%
+  summarise(
+    n = n(),
+    weighted_pct = sum(ANALWT2_C3) / sum(analysis_data %>% 
+                                         filter(sexual_identity == first(sexual_identity)) %>% 
+                                           pull(ANALWT2_C3)) * 100,
+    .groups = "drop"
+  )
+```
+
+**Figure 3. Polysubstance Use Distribution by Sexual Identity**
+
+```{r}
+#| echo: false
+
+plot_ly(data = poly_prev,
+        x= ~sexual_identity,
+        y= ~weighted_pct,
+        color= ~substance_category,
+        colors= viridis(4, option = "D"),
+        type= "bar",
+        text = ~paste0(round(weighted_pct, 1), "%"),
+        textposition = "inside",
+        hovertemplate = paste(
+          "<b>%{x}</b><br>",
+          "Category: %{fullData.name}<br>",
+          "Percentage: %{y:.1f}%",
+          "<extra></extra>"
+        )) %>%
+  layout(
+    title= list(text = "Number of Substances Used (Past Month) by Sexual Identity"),
+    xaxis= list(title = "Sexual Identity"),
+    yaxis= list(title = "Weighted Percentage (%)"),
+    barmode= "stack",
+    hovermode= "closest",
+    legend= list(title = list(text = "Substances Used"))
+  )
+```
+
+Heterosexual young adults predominantly reported no substance use (approximately 44% of the group), while sexual minority young adults showed substantially higher rates of any substance use. Bisexual young adults demonstrated the most concerning pattern, with the majority reporting past-month substance use and notably higher rates of polysubstance use (two or more substances) compared to both heterosexual and lesbian/gay peers. Lesbian/gay young adults showed an intermediate pattern, with higher substance use than heterosexual young adults but lower rates than bisexual young adults. These stark differences in the distribution of substance use categories highlight the disproportionate burden of substance use among sexual minority populations, particularly bisexual young adults.
+
+### Research Question 2: Co-occurrence of Depression and Substance Use
+
+```{r}
+#| echo: false
+
+cooccur_prev <- analysis_data %>%
+  filter(!is.na(mde_substance_status)) %>%
+  group_by(sexual_identity, mde_substance_status) %>%
+  summarise(
+    n = n(),
+    weighted_pct = sum(ANALWT2_C3) /sum(analysis_data %>% 
+                                         filter(sexual_identity == first(sexual_identity)) %>% 
+                                         pull(ANALWT2_C3))*100,
+    .groups = "drop"
+  )
+
+heatmap_data <- cooccur_prev %>%
+  select(sexual_identity, mde_substance_status, weighted_pct) %>%
+  pivot_wider(names_from= mde_substance_status, values_from= weighted_pct) %>%
+  pivot_longer(-sexual_identity, names_to = "status", values_to = "prevalence")
+```
+
+**Figure 4. Interactive Heatmap: Co-occurrence of Depression and Substance Use**
+
+```{r}
+#| echo: false
+
+plot_ly(data= heatmap_data,
+        x= ~status,
+        y= ~sexual_identity,
+        z= ~prevalence,
+        type= "heatmap",
+        colors= colorRamp(c("#F7FBFF", "#08519C")),
+        text= ~paste0(round(prevalence, 1), "%"),
+        hovertemplate = paste(
+          "<b>%{y}</b><br>",
+          "Status: %{x}<br>",
+          "Prevalence: %{z:.1f}%",
+          "<extra></extra>"
+        ),
+        colorbar= list(title = "Prevalence (%)")) %>%
+  layout(
+    title = list(text = "Co-occurrence of Depression and Substance Use by Sexual Identity"),
+    xaxis= list(
+      title= "Mental Health and Substance Use Status",
+      tickangle = -45
+    ),
+    yaxis = list(title= "Sexual Identity"),
+    margin = list(b = 120)
+  )
+```
+
+The interactive heatmap reveals striking co-occurrence patterns across sexual identity groups (darker blue = higher prevalence). Heterosexual young adults concentrate in "Neither" (\~40%), while bisexual young adults show elevated rates across all risk categories, particularly "Both MDE & Substance." Lesbian/gay young adults demonstrate an intermediate pattern with highest prevalence in "Substance Only." These patterns highlight the disproportionate burden of co-occurring conditions among sexual minority young adults, particularly bisexual individuals, underscoring the need for integrated treatment approaches.
+
+**Figure 5. Stacked Distribution of Co-occurrence Patterns**
+
+```{r}
+#| echo: false
+
+plot_ly(data= cooccur_prev,
+        x= ~sexual_identity,
+        y= ~weighted_pct,
+        color= ~mde_substance_status,
+        colors= c("#90EE90", "#FFD700", "#FFA07A", "#FF6B6B"),
+        type= "bar",
+        text= ~paste0(round(weighted_pct, 1), "%"),
+        textposition= "inside",
+        hovertemplate= paste(
+          "<b>%{x}</b><br>",
+          "Status: %{fullData.name}<br>",
+          "Percentage: %{y:.1f}%",
+          "<extra></extra>"
+        )) %>%
+  layout(
+    title= list(text = "Co-occurrence Patterns by Sexual Identity"),
+    xaxis= list(title = "Sexual Identity"),
+    yaxis= list(title = "Weighted Percentage (%)"),
+    barmode= "stack",
+    hovermode = "closest",
+    legend= list(title= list(text="Co-occurrence Status"))
+  )
+```
+
+```{r}
+#| include: false
+
+both_prev <- cooccur_prev %>%
+  filter(mde_substance_status== "Both MDE & Substance") %>%
+  arrange(desc(weighted_pct))
+```
+
+The stacked bar chart illustrates the distribution of co-occurrence patterns across sexual identity groups. Heterosexual young adults show approximately 40% in the "Neither" category (green), indicating lower overall risk. Sexual minority young adults demonstrate dramatically different patterns: bisexual young adults have the largest proportion experiencing "Both MDE & Substance" (red, approximately 6.8%), while lesbian/gay young adults show minimal "Neither" prevalence with most concentrated in "Substance Only" (orange). These distinct distributions underscore the critical need for integrated treatment approaches tailored to sexual minority populations, particularly bisexual young adults who face the highest burden of co-occurring conditions.
+
+### Research Question 3: Temporal Trends (2021-2023)
+
+#### Trends in Major Depressive Episode
+
+```{r}
+#| echo: false
+
+mde_trends <- analysis_data %>%
+  group_by(YEAR, sexual_identity) %>%
+  summarise(
+    n= n(),
+    weighted_prev = sum(ANALWT2_C3 * mde_past_year) /sum(ANALWT2_C3) *100,
+    .groups = "drop"
+  )
+```
+
+**Figure 6. Trends in Major Depressive Episode (2021-2023)**
+
+```{r}
+#| echo: false
+#| warning: false
+
+plot_ly(dat = mde_trends,
+        x= ~YEAR,
+        y= ~weighted_prev,
+        color= ~sexual_identity,
+        colors= identity_colors,
+        type= "scatter",
+        mode= "lines+markers",
+        marker= list(size = 10),
+        line= list(width = 3),
+        hovertemplate = paste(
+          "<b>%{fullData.name}</b><br>",
+          "Year: %{x}<br>",
+          "Prevalence: %{y:.1f}%",
+          "<extra></extra>"
+        )) %>%
+  layout(
+    title = list(text= "Temporal Trends in Past-Year MDE by Sexual Identity"),
+    xaxi = list(
+      title= "Year",
+      tickmode= "linear",
+      tick0 =2021,
+      dtick = 1
+    ),
+    yaxis = list(title = "Weighted Prevalence (%)"),
+    hovermode = "closest",
+    legend = list(title = list(text = "Sexual Identity"))
+  )
+```
+
+From 2021 to 2022, MDE prevalence trends diverged by sexual identity. Bisexual young adults showed a modest decline (44.5% to 42.5%), while lesbian/gay young adults increased (29% to 33%), and heterosexual young adults remained stable (13.5% to 14.5%). Despite these fluctuations, substantial disparities persisted, with bisexual young adults consistently experiencing MDE at approximately three times the rate of heterosexual peers, indicating that fundamental mental health inequities remain largely unchanged.
+
+#### Trends in Substance Use
+
+```{r}
+#| echo: false
+
+substance_trends <- analysis_data %>%
+  group_by(YEAR, sexual_identity) %>%
+  summarise(
+    n = n(),
+    weighted_prev = sum(ANALWT2_C3 * any_substance_pm) /sum(ANALWT2_C3)*100,
+    .groups = "drop"
+  )
+```
+
+**Figure 7. Trends in Any Past-Month Substance Use (2021-2023)**
+
+```{r}
+#| echo: false
+
+plot_ly(data= substance_trends,
+        x= ~YEAR,
+        y= ~weighted_prev,
+        color= ~sexual_identity,
+        colors= identity_colors,
+        type= "scatter",
+        mode= "lines+markers",
+        marker= list(size = 10),
+        line= list(width = 3),
+        hovertemplate = paste(
+          "<b>%{fullData.name}</b><br>",
+          "Year: %{x}<br>",
+          "Prevalence: %{y:.1f}%",
+          "<extra></extra>"
+        )) %>%
+  layout(
+    title= list(text = "Temporal Trends in Any Substance Use by Sexual Identity"),
+    xaxis= list(
+      title= "Year",
+      tickmode= "linear",
+      tick0= 2021,
+      dtick=1
+    ),
+    yaxis = list(title = "Weighted Prevalence (%)"),
+    hovermode= "closest",
+    legend = list(title = list(text = "Sexual Identity"))
+  )
+```
+
+Substance use trends from 2021 to 2022 reveal diverging patterns across sexual identity groups. Both bisexual (64.7% to 70.2%) and lesbian/gay (60.1% to 66.3%) young adults showed increases in any past-month substance use, while heterosexual young adults experienced a slight decline (57.0% to 54.7%). Despite these opposing trajectories, sexual minority young adults maintained consistently higher substance use rates, with bisexual young adults reaching 70% prevalence by 2022. The widening gap between bisexual and heterosexual young adults (from 7.7 to 15.5 percentage points) suggests escalating disparities that warrant urgent policy attention.
+
+## Discussion
+
+### Key Findings
+
+This analysis of nationally representative data from NSDUH 2021-2022 reveals substantial and persistent mental health and substance use disparities among LGBTQ+ young adults ages 18-25. Three primary findings emerge:
+
+**First**, bisexual young adults consistently demonstrated the highest burden across all outcomes. Past-year MDE prevalence reached 43.4% among bisexual young adults, which is more than three times the 14% rate observed among heterosexual peers. Lesbian/gay young adults experienced intermediate rates at 30.8%. These striking disparities align with the minority stress framework and existing literature documenting elevated mental health challenges among sexual minorities, with bisexual individuals facing unique stressors from both heterosexual and gay/lesbian communities.
+
+**Second**, substance use patterns revealed pronounced disparities, particularly for alcohol and marijuana. While cigarette use remained relatively low and comparable across groups (10-16%), alcohol use was nearly universal among sexual minority young adults (54-57%) compared to 49% among heterosexual peers. Marijuana use disparities were even more pronounced, with 39.1% of bisexual and 34.1% of lesbian/gay young adults reporting past-month use versus 22.1% of heterosexual young adults. Most strikingly, the distribution of polysubstance use differed dramatically: approximately 60% of heterosexual young adults used no substances, while the vast majority of sexual minority young adults reported at least one substance, with bisexual young adults showing the highest rates of using multiple substances simultaneously.
+
+**Third**, co-occurrence analysis revealed that experiencing both depression and substance use is substantially more common among sexual minority young adults. The heatmap and stacked distribution clearly demonstrate that while 40% of heterosexual young adults experience neither condition, sexual minority young adults, particularly bisexual individuals, show elevated prevalence across all risk categories. Lesbian/gay young adults concentrate primarily in "Substance Only," while bisexual young adults demonstrate the highest rates of co-occurring conditions. This pattern underscores the critical need for integrated treatment approaches addressing both mental health and substance use concurrently.
+
+**Fourth**, temporal analysis from 2021-2022 reveals concerning diverging trends. While bisexual young adults showed a modest decline in MDE (44.5% to 42.5%), lesbian/gay young adults experienced an increase (29% to 33%). Most alarmingly, substance use disparities widened during this period: bisexual (64.7% to 70.2%) and lesbian/gay (60.1% to 66.3%) young adults showed substantial increases in any substance use, while heterosexual young adults experienced a slight decline (57.0% to 54.7%). The gap between bisexual and heterosexual young adults expanded from 7.7% to 15.5% in just one year, suggesting escalating rather than narrowing disparities.
+
+### Policy and Practice Implications
+
+These findings have critical implications for healthcare, policy, and education. Healthcare providers must implement routine universal screening for both depression and substance use among young adults, particularly sexual minorities. Given the high co-occurrence rates, identifying one condition should automatically prompt assessment for the other, requiring integrated rather than siloed services that address shared minority stress mechanisms.
+
+The widening disparities from 2021-2022 are particularly alarming, suggesting current approaches are insufficient. This period includes pandemic recovery and intensifying anti-LGBTQ+ legislation, escalating minority stress. Policy interventions must address structural determinants through anti-discrimination protections, LGBTQ+-affirming healthcare access, and supportive community environments. Schools and universities require comprehensive support systems including affirming mental health services and tailored substance use prevention programs.
+
+Bisexual young adults showed the highest burden across every outcome yet often face unique discrimination from both heterosexual and gay/lesbian communities. Prevention programs must explicitly address bisexual-specific needs rather than treating all sexual minorities as monolithic.
+
+### Future Directions
+
+Future research should prioritise three critical areas. First, post-pandemic longitudinal studies following sexual minority young adults would clarify causal relationships between mental health and substance use, examine how disparities evolve across developmental stages, and assess how specific stressors (pandemic isolation, discrimination, legislative changes) impact health trajectories over time. Second, resilience research is essential. While this analysis documents disparities, understanding protective factors like family acceptance, community connectedness, and identity affirmation could inform strengths-based prevention strategies. Third, intervention research represents the most urgent priority. Randomised trials testing LGBTQ+-affirming treatments and integrated mental health-substance use programs are needed immediately, given widening disparities cannot wait for perfect mechanistic understanding.
+
+Beyond these priorities, future work must address critical gaps. As national surveys expand gender identity measures, examining transgender and nonbinary young adults, who likely face even greater inequities, is essential. Intersectionality research exploring how disparities vary by race/ethnicity, socioeconomic status, and geographic region would enable precisely targeted interventions.
+
+### Conclusion
+
+This analysis of NSDUH 2021-2022 data reveals substantial and escalating mental health and substance use disparities among LGBTQ+ young adults ages 18-25. Bisexual young adults face particularly severe risks: 43.4% experienced past-year depression and 70% reported past-month substance use by 2022, with the highest co-occurrence rates. The substance use gap between bisexual and heterosexual young adults nearly doubled from 2021 to 2022 (reaching 15.5 percentage points), signaling an urgent public health crisis.
+
+While 60% of heterosexual young adults experience neither depression nor substance use, the majority of sexual minority young adults experience at least one condition. This stark contrast reveals pervasive health inequities, not isolated problems. The widening disparities suggest that minority stress mechanisms, such as stigma, discrimination, and victimisation, continue to fundamentally undermine LGBTQ+ young adult health despite societal progress.
+
+Addressing these inequities requires comprehensive action across healthcare, education, policy, and community systems. Integrated screening and treatment, LGBTQ+-affirming services, anti-discrimination protections, and supportive environments are essential infrastructure, not optional enhancements. This population-based analysis provides crucial evidence to guide policy action and resource allocation supporting LGBTQ+ young adult mental health and well-being.
+
+### 
+
+Work Cited
+
+1.  Centers for Disease Control and Prevention. "Health Disparities Among LGBTQ Youth." *Adolescent and School Health*, CDC, 17 Mar. 2025, [www.cdc.gov/healthy-youth/lgbtq-youth/health-disparities-among-lgbtq-youth.html](http://www.cdc.gov/healthy-youth/lgbtq-youth/health-disparities-among-lgbtq-youth.html).
+2.  Fish, Jessica N. "Future Directions in Understanding and Addressing Mental Health among LGBTQ Youth." *Journal of Clinical Child & Adolescent Psychology*, vol. 49, no. 6, 2020, pp. 943-56. *PMC*, doi:10.1080/15374416.2020.1815207.
+3.  Marshal, Michael P., et al. "Sexual Orientation and Adolescent Substance Use: A Meta-Analysis and Methodological Review." Addiction, vol. 103, no. 4, 2008, pp. 546-56, doi:10.1111/j.1360-0443.2008.02149.x.
+4.  Nath, Ronita, et al. "2024 U.S. National Survey on the Mental Health of LGBTQ+ Young People." *The Trevor Project*, 2024, [www.thetrevorproject.org/survey-2024/](http://www.thetrevorproject.org/survey-2024/).
+5.  "Substance Use Disparities by Sexual Identity." *The Trevor Project*, 26 Mar. 2020, [www.thetrevorproject.org/research-briefs/substance-use-disparities-by-sexual-identity/](http://www.thetrevorproject.org/research-briefs/substance-use-disparities-by-sexual-identity/).

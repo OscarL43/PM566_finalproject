@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Oscar Lam">
 
-<title>PM 566 Final Project</title>
+<title>Home – PM 566 Final Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,41 +19,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -103,6 +67,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<link href="site_libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.11.0/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.11.1/plotly-latest.min.js"></script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -131,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
-<span class="menu-text">About</span></a>
+<span class="menu-text">About the Data</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -144,27 +117,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
+  <ul class="collapse">
+  <li><a href="#statistical-analysis" id="toc-statistical-analysis" class="nav-link" data-scroll-target="#statistical-analysis">Statistical Analysis</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#sample-characteristics" id="toc-sample-characteristics" class="nav-link" data-scroll-target="#sample-characteristics">Sample Characteristics</a></li>
+  <li><a href="#research-question-1-mental-health-and-substance-use-disparities-by-sexual-identity" id="toc-research-question-1-mental-health-and-substance-use-disparities-by-sexual-identity" class="nav-link" data-scroll-target="#research-question-1-mental-health-and-substance-use-disparities-by-sexual-identity">Research Question 1: Mental Health and Substance Use Disparities by Sexual Identity</a></li>
+  <li><a href="#research-question-2-co-occurrence-of-depression-and-substance-use" id="toc-research-question-2-co-occurrence-of-depression-and-substance-use" class="nav-link" data-scroll-target="#research-question-2-co-occurrence-of-depression-and-substance-use">Research Question 2: Co-occurrence of Depression and Substance Use</a></li>
+  <li><a href="#research-question-3-temporal-trends-2021-2023" id="toc-research-question-3-temporal-trends-2021-2023" class="nav-link" data-scroll-target="#research-question-3-temporal-trends-2021-2023">Research Question 3: Temporal Trends (2021-2023)</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a>
+  <ul class="collapse">
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings</a></li>
+  <li><a href="#policy-and-practice-implications" id="toc-policy-and-practice-implications" class="nav-link" data-scroll-target="#policy-and-practice-implications">Policy and Practice Implications</a></li>
+  <li><a href="#future-directions" id="toc-future-directions" class="nav-link" data-scroll-target="#future-directions">Future Directions</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">PM 566 Final Project</h1>
+<h1 class="title">Home</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Oscar Lam </p>
-          </div>
-  </div>
     
   
     
@@ -175,16 +168,757 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This is a Quarto website.</p>
-<p>To learn more about Quarto websites visit <a href="https://quarto.org/docs/websites" class="uri">https://quarto.org/docs/websites</a>.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Mental health disparities among LGBTQ+ youth represent a critical public health crisis in the United States. According to the Trevor Project’s 2024 National Survey, 39% of LGBTQ+ youth seriously considered attempting suicide in the past year, with rates reaching 46% among transgender and nonbinary youth (Nath et al.). These alarming statistics are compounded by significantly elevated rates of substance use, the national data show that 31% of LGB students reported past-month marijuana use compared to 19% of heterosexual students (“Substance Use Disparities by Sexual Identity”).</p>
+<p>The minority stress model provides a theoretical framework for understanding these disparities, proposing that LGBTQ+ health inequities stem from chronic stressors induced by stigma, discrimination, and victimisation in hostile environments (Fish). Research consistently demonstrates that sexual minority youth experience higher rates of depression, anxiety, and substance use than their heterosexual peers, with these disparities emerging early in adolescence and persisting into young adulthood (Marshal et al.). However, population-based research examining the co-occurrence of mental health problems and substance use among LGBTQ+ youth remains limited.</p>
+<p>The National Survey on Drug Use and Health (NSDUH), conducted annually by the Substance Abuse and Mental Health Services Administration, began collecting sexual identity data in 2015. This analysis utilises the most recent available data (2021-2023), which provides three consecutive years of nationally representative estimates that capture LGBTQ+ young adult health patterns in the contemporary sociopolitical context, including the COVID-19 pandemic aftermath and recent waves of anti-LGBTQ+ legislation. Due to survey design, sexual identity questions are only asked of respondents aged 18 and older; therefore, this analysis focuses on young adults ages 18-25, a critical developmental period for mental health and substance use patterns.</p>
+</section>
+<section id="research-question" class="level2">
+<h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
+<p>This analysis addresses three key questions designed to illuminate patterns of mental health and substance use disparities among LGBTQ+ adolescent aged 18-25:</p>
+<ol type="1">
+<li><p><strong>How do rates of major depressive episodes and substance use (tobacco, alcohol, marijuana) vary across sexual identity groups?</strong> This question examines the magnitude of disparities for each outcome independently, providing prevalence estimates that can inform targeted screening and prevention efforts.</p></li>
+<li><p><strong>What are the patterns of co-occurrence between depression and substance use across sexual identity groups?</strong> By examining the intersection of mental health and substance use, this question identifies youth at highest risk who may benefit from integrated treatment approaches. An interactive heatmap visualisation will reveal co-occurrence patterns across identity groups.</p></li>
+<li><p><strong>How have mental health and substance use disparities changed from 2021 to 2023?</strong> This temporal analysis assesses whether disparities are widening, narrowing, or remaining stable over time, which is critical for evaluating the impact of evolving social contexts and informing future policy directions.</p></li>
+</ol>
+</section>
+<section id="methods" class="level2">
+<h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<p>This analysis uses the NSDUH 2021-2023 combined public use file, focusing on young adults ages 18-25 with complete data on sexual identity, depression, and substance use. All prevalence estimates presented are <strong>weighted</strong> using the NSDUH 3-year pooled analysis weight (ANALWT2_C3), which adjusts for the complex survey design and ensures estimates represent annual averages for the U.S. young adult population. Sample sizes (N) are unweighted counts. For detailed information on data sources, sample characteristics, variable definitions, and data processing procedures, please see the About the Data page.</p>
+<section id="statistical-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-analysis">Statistical Analysis</h3>
+<p>Weighted prevalence estimates and 95% confidence intervals were calculated for all outcomes by sexual identity group. Temporal trends from 2021-2023 were examined using weighted prevalence estimates by year. Interactive visualisations were created using Plotly for dynamic exploration of patterns.</p>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="sample-characteristics" class="level3">
+<h3 class="anchored" data-anchor-id="sample-characteristics">Sample Characteristics</h3>
+<p>The analytical sample includes <strong>26,906</strong> young adults ages 18-25 across three sexual identity groups. Table 1 presents weighted demographic characteristics by sexual identity.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
+<div class="cell-output-display">
+<div id="gkoaqwfvab" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gkoaqwfvab table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#gkoaqwfvab thead, #gkoaqwfvab tbody, #gkoaqwfvab tfoot, #gkoaqwfvab tr, #gkoaqwfvab td, #gkoaqwfvab th {
+  border-style: none;
+}
+
+#gkoaqwfvab p {
+  margin: 0;
+  padding: 0;
+}
+
+#gkoaqwfvab .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#gkoaqwfvab .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#gkoaqwfvab .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#gkoaqwfvab .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#gkoaqwfvab .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#gkoaqwfvab .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#gkoaqwfvab .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#gkoaqwfvab .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#gkoaqwfvab .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#gkoaqwfvab .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#gkoaqwfvab .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#gkoaqwfvab .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#gkoaqwfvab .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#gkoaqwfvab .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#gkoaqwfvab .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gkoaqwfvab .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#gkoaqwfvab .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#gkoaqwfvab .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#gkoaqwfvab .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gkoaqwfvab .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#gkoaqwfvab .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gkoaqwfvab .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#gkoaqwfvab .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gkoaqwfvab .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#gkoaqwfvab .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gkoaqwfvab .gt_left {
+  text-align: left;
+}
+
+#gkoaqwfvab .gt_center {
+  text-align: center;
+}
+
+#gkoaqwfvab .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#gkoaqwfvab .gt_font_normal {
+  font-weight: normal;
+}
+
+#gkoaqwfvab .gt_font_bold {
+  font-weight: bold;
+}
+
+#gkoaqwfvab .gt_font_italic {
+  font-style: italic;
+}
+
+#gkoaqwfvab .gt_super {
+  font-size: 65%;
+}
+
+#gkoaqwfvab .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#gkoaqwfvab .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#gkoaqwfvab .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#gkoaqwfvab .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#gkoaqwfvab .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#gkoaqwfvab .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#gkoaqwfvab .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#gkoaqwfvab .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#gkoaqwfvab div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<caption>Table 1. Weighted Sample Characteristics by Sexual Identity</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings header">
+<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Characteristic</strong></th>
+<th id="stat_0" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Overall</strong><br>
+N = 26,906<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+<th id="stat_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Heterosexual</strong><br>
+N = 21,131<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+<th id="stat_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Lesbian/Gay</strong><br>
+N = 1,097<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+<th id="stat_3" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Bisexual</strong><br>
+N = 4,678<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+<th id="stat_4" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Unknown/Refused</strong><br>
+N = 0<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">Age Group</td>
+<td class="gt_row gt_center" headers="stat_0"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_1"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_2"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_3"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_4"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;18-20</td>
+<td class="gt_row gt_center" headers="stat_0">100%</td>
+<td class="gt_row gt_center" headers="stat_1">78%</td>
+<td class="gt_row gt_center" headers="stat_2">4.3%</td>
+<td class="gt_row gt_center" headers="stat_3">18%</td>
+<td class="gt_row gt_center" headers="stat_4">0%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;21-23</td>
+<td class="gt_row gt_center" headers="stat_0">100%</td>
+<td class="gt_row gt_center" headers="stat_1">78%</td>
+<td class="gt_row gt_center" headers="stat_2">4.2%</td>
+<td class="gt_row gt_center" headers="stat_3">18%</td>
+<td class="gt_row gt_center" headers="stat_4">0%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;24-25</td>
+<td class="gt_row gt_center" headers="stat_0">100%</td>
+<td class="gt_row gt_center" headers="stat_1">80%</td>
+<td class="gt_row gt_center" headers="stat_2">3.6%</td>
+<td class="gt_row gt_center" headers="stat_3">16%</td>
+<td class="gt_row gt_center" headers="stat_4">0%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">Gender</td>
+<td class="gt_row gt_center" headers="stat_0"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_1"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_2"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_3"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_4"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
+<td class="gt_row gt_center" headers="stat_0">100%</td>
+<td class="gt_row gt_center" headers="stat_1">88%</td>
+<td class="gt_row gt_center" headers="stat_2">3.7%</td>
+<td class="gt_row gt_center" headers="stat_3">8.0%</td>
+<td class="gt_row gt_center" headers="stat_4">0%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
+<td class="gt_row gt_center" headers="stat_0">100%</td>
+<td class="gt_row gt_center" headers="stat_1">70%</td>
+<td class="gt_row gt_center" headers="stat_2">4.4%</td>
+<td class="gt_row gt_center" headers="stat_3">26%</td>
+<td class="gt_row gt_center" headers="stat_4">0%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label" style="font-weight: bold">Race/Ethnicity</td>
+<td class="gt_row gt_center" headers="stat_0"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_1"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_2"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_3"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_4"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
+<td class="gt_row gt_center" headers="stat_0">100%</td>
+<td class="gt_row gt_center" headers="stat_1">76%</td>
+<td class="gt_row gt_center" headers="stat_2">4.4%</td>
+<td class="gt_row gt_center" headers="stat_3">19%</td>
+<td class="gt_row gt_center" headers="stat_4">0%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Black</td>
+<td class="gt_row gt_center" headers="stat_0">100%</td>
+<td class="gt_row gt_center" headers="stat_1">83%</td>
+<td class="gt_row gt_center" headers="stat_2">4.0%</td>
+<td class="gt_row gt_center" headers="stat_3">13%</td>
+<td class="gt_row gt_center" headers="stat_4">0%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic</td>
+<td class="gt_row gt_center" headers="stat_0">100%</td>
+<td class="gt_row gt_center" headers="stat_1">81%</td>
+<td class="gt_row gt_center" headers="stat_2">3.5%</td>
+<td class="gt_row gt_center" headers="stat_3">15%</td>
+<td class="gt_row gt_center" headers="stat_4">0%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Other</td>
+<td class="gt_row gt_center" headers="stat_0">100%</td>
+<td class="gt_row gt_center" headers="stat_1">80%</td>
+<td class="gt_row gt_center" headers="stat_2">3.7%</td>
+<td class="gt_row gt_center" headers="stat_3">17%</td>
+<td class="gt_row gt_center" headers="stat_4">0%</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_footnotes odd">
+<td colspan="6" class="gt_footnote"><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> Weighted percentages using ANALWT2_C3</td>
+</tr>
+</tfoot>
+
+</table>
+
 </div>
 </div>
+</div>
+</section>
+<section id="research-question-1-mental-health-and-substance-use-disparities-by-sexual-identity" class="level3">
+<h3 class="anchored" data-anchor-id="research-question-1-mental-health-and-substance-use-disparities-by-sexual-identity">Research Question 1: Mental Health and Substance Use Disparities by Sexual Identity</h3>
+<section id="major-depressive-episode-prevalence" class="level4">
+<h4 class="anchored" data-anchor-id="major-depressive-episode-prevalence">Major Depressive Episode Prevalence</h4>
+<p><strong>Figure 1. Past-Year Major Depressive Episode Prevalence by Sexual Identity</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-a66383f0b1480209dc24" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-a66383f0b1480209dc24">{"x":{"visdat":{"12774a7e29b9":["function () ","plotlyVisDat"]},"cur_data":"12774a7e29b9","attrs":{"12774a7e29b9":{"x":{},"y":{},"marker":{"color":{},"colors":["#2E86AB","#A23B72","#F18F01"]},"text":{},"textposition":"outside","hovertemplate":["<b>%{x}<\/b><br> Prevalence: %{y:.1f}%<br> Sample size:  4678 <extra><\/extra>","<b>%{x}<\/b><br> Prevalence: %{y:.1f}%<br> Sample size:  1097 <extra><\/extra>","<b>%{x}<\/b><br> Prevalence: %{y:.1f}%<br> Sample size:  21131 <extra><\/extra>"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Past-Year Major Depressive Episode by Sexual Identity"},"xaxis":{"domain":[0,1],"automargin":true,"title":"Sexual Identity","type":"category","categoryorder":"array","categoryarray":["Heterosexual","Lesbian/Gay","Bisexual","Unknown/Refused"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Weighted Prevalence (%)","range":[0,49.854026200474486]},"showlegend":false,"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":["Bisexual","Lesbian/Gay","Heterosexual"],"y":[43.35132713084738,30.775646756621356,13.993196846620812],"marker":{"color":["Bisexual","Lesbian/Gay","Heterosexual"],"colors":["#2E86AB","#A23B72","#F18F01"],"line":{"color":"rgba(31,119,180,1)"}},"text":["43.4%","30.8%","14%"],"textposition":["outside","outside","outside"],"hovertemplate":["<b>%{x}<\/b><br> Prevalence: %{y:.1f}%<br> Sample size:  4678 <extra><\/extra>","<b>%{x}<\/b><br> Prevalence: %{y:.1f}%<br> Sample size:  1097 <extra><\/extra>","<b>%{x}<\/b><br> Prevalence: %{y:.1f}%<br> Sample size:  21131 <extra><\/extra>"],"type":"bar","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>Bisexual young adults reported the highest prevalence of past-year MDE at <strong>43.4%</strong>, followed by lesbian/gay young adults at 30.8<strong>%</strong>, and heterosexual young adults at 14%. This represents a <strong>3.1-fold</strong> difference between bisexual and heterosexual young adults.</p>
+</section>
+<section id="substance-use-prevalence" class="level4">
+<h4 class="anchored" data-anchor-id="substance-use-prevalence">Substance Use Prevalence</h4>
+<p><strong>Figure 2. Past-Month Substance Use by Sexual Identity</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-1087754022e835572ec2" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-1087754022e835572ec2">{"x":{"visdat":{"12774bfd6434":["function () ","plotlyVisDat"]},"cur_data":"12774bfd6434","attrs":{"12774bfd6434":{"x":{},"y":{},"text":{},"textposition":"outside","hovertemplate":"<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","color":{},"colors":["#2E86AB","#A23B72","#F18F01"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Past-Month Substance Use by Sexual Identity"},"xaxis":{"domain":[0,1],"automargin":true,"title":"Substance Type","type":"category","categoryorder":"array","categoryarray":["Cigarettes","Alcohol","Marijuana"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Weighted Prevalence (%)"},"barmode":"group","hovermode":"closest","legend":{"title":{"text":"Sexual Identity"}},"showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":["Cigarettes","Alcohol","Marijuana"],"y":[10.120910802364095,48.975574622986578,22.065359064902978],"text":["10.1%","49%","22.1%"],"textposition":["outside","outside","outside"],"hovertemplate":["<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"Heterosexual","marker":{"color":"rgba(46,134,171,1)","line":{"color":"rgba(46,134,171,1)"}},"textfont":{"color":"rgba(46,134,171,1)"},"error_y":{"color":"rgba(46,134,171,1)"},"error_x":{"color":"rgba(46,134,171,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Cigarettes","Alcohol","Marijuana"],"y":[10.479950485698359,54.003474949521866,34.079809690204158],"text":["10.5%","54%","34.1%"],"textposition":["outside","outside","outside"],"hovertemplate":["<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"Lesbian/Gay","marker":{"color":"rgba(162,59,114,1)","line":{"color":"rgba(162,59,114,1)"}},"textfont":{"color":"rgba(162,59,114,1)"},"error_y":{"color":"rgba(162,59,114,1)"},"error_x":{"color":"rgba(162,59,114,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Cigarettes","Alcohol","Marijuana"],"y":[15.923738087466994,57.414427287633565,39.13283071622859],"text":["15.9%","57.4%","39.1%"],"textposition":["outside","outside","outside"],"hovertemplate":["<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Substance: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"Bisexual","marker":{"color":"rgba(241,143,1,1)","line":{"color":"rgba(241,143,1,1)"}},"textfont":{"color":"rgba(241,143,1,1)"},"error_y":{"color":"rgba(241,143,1,1)"},"error_x":{"color":"rgba(241,143,1,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>Across all three substances examined, bisexual young adults consistently reported the highest rates of past-month use.</p>
+</section>
+<section id="polysubstance-use-patterns" class="level4">
+<h4 class="anchored" data-anchor-id="polysubstance-use-patterns">Polysubstance Use Patterns</h4>
+<p><strong>Figure 3. Polysubstance Use Distribution by Sexual Identity</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-3fa3b84879a2c32f84bd" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-3fa3b84879a2c32f84bd">{"x":{"visdat":{"12775fbe2f95":["function () ","plotlyVisDat"]},"cur_data":"12775fbe2f95","attrs":{"12775fbe2f95":{"x":{},"y":{},"text":{},"textposition":"inside","hovertemplate":"<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","color":{},"colors":["#440154FF","#31688EFF","#35B779FF","#FDE725FF"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Number of Substances Used (Past Month) by Sexual Identity"},"xaxis":{"domain":[0,1],"automargin":true,"title":"Sexual Identity","type":"category","categoryorder":"array","categoryarray":["Heterosexual","Lesbian/Gay","Bisexual","Unknown/Refused"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Weighted Percentage (%)"},"barmode":"stack","hovermode":"closest","legend":{"title":{"text":"Substances Used"}},"showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":["Heterosexual","Lesbian/Gay","Bisexual"],"y":[44.232592470366342,1.8812687214554511,7.1544086152259991],"text":["44.2%","1.9%","7.2%"],"textposition":["inside","inside","inside"],"hovertemplate":["<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"No use","marker":{"color":"rgba(68,1,84,1)","line":{"color":"rgba(68,1,84,1)"}},"textfont":{"color":"rgba(68,1,84,1)"},"error_y":{"color":"rgba(68,1,84,1)"},"error_x":{"color":"rgba(68,1,84,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Heterosexual","Lesbian/Gay","Bisexual"],"y":[34.602681113887456,1.7547832207205853,6.8795968117985886],"text":["34.6%","1.8%","6.9%"],"textposition":["inside","inside","inside"],"hovertemplate":["<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"One substance","marker":{"color":"rgba(49,104,142,1)","line":{"color":"rgba(49,104,142,1)"}},"textfont":{"color":"rgba(49,104,142,1)"},"error_y":{"color":"rgba(49,104,142,1)"},"error_x":{"color":"rgba(49,104,142,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Heterosexual","Lesbian/Gay","Bisexual"],"y":[16.935015870873226,1.1768413178826727,6.1256941963792606],"text":["16.9%","1.2%","6.1%"],"textposition":["inside","inside","inside"],"hovertemplate":["<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"Two substances","marker":{"color":"rgba(53,183,121,1)","line":{"color":"rgba(53,183,121,1)"}},"textfont":{"color":"rgba(53,183,121,1)"},"error_y":{"color":"rgba(53,183,121,1)"},"error_x":{"color":"rgba(53,183,121,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Heterosexual","Lesbian/Gay","Bisexual"],"y":[4.2297105448732486,0.31537313665506145,1.8892169728745127],"text":["4.2%","0.3%","1.9%"],"textposition":["inside","inside","inside"],"hovertemplate":["<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Category: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"Three substances","marker":{"color":"rgba(253,231,37,1)","line":{"color":"rgba(253,231,37,1)"}},"textfont":{"color":"rgba(253,231,37,1)"},"error_y":{"color":"rgba(253,231,37,1)"},"error_x":{"color":"rgba(253,231,37,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>Heterosexual young adults predominantly reported no substance use (approximately 44% of the group), while sexual minority young adults showed substantially higher rates of any substance use. Bisexual young adults demonstrated the most concerning pattern, with the majority reporting past-month substance use and notably higher rates of polysubstance use (two or more substances) compared to both heterosexual and lesbian/gay peers. Lesbian/gay young adults showed an intermediate pattern, with higher substance use than heterosexual young adults but lower rates than bisexual young adults. These stark differences in the distribution of substance use categories highlight the disproportionate burden of substance use among sexual minority populations, particularly bisexual young adults.</p>
+</section>
+</section>
+<section id="research-question-2-co-occurrence-of-depression-and-substance-use" class="level3">
+<h3 class="anchored" data-anchor-id="research-question-2-co-occurrence-of-depression-and-substance-use">Research Question 2: Co-occurrence of Depression and Substance Use</h3>
+<p><strong>Figure 4. Interactive Heatmap: Co-occurrence of Depression and Substance Use</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-43a3155bb60d51a2833a" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-43a3155bb60d51a2833a">{"x":{"visdat":{"1277751ee602":["function () ","plotlyVisDat"]},"cur_data":"1277751ee602","attrs":{"1277751ee602":{"x":{},"y":{},"z":{},"text":{},"hovertemplate":"<b>%{y}<\/b><br> Status: %{x}<br> Prevalence: %{z:.1f}% <extra><\/extra>","colorbar":{"title":"Prevalence (%)"},"colors":["function (x) ","roundcolor(cbind(palette[[1L]](x), palette[[2L]](x), palette[[3L]](x), ","    if (alpha) palette[[4L]](x))) * 255"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"heatmap"}},"layout":{"margin":{"b":120,"l":60,"t":25,"r":10},"title":{"text":"Co-occurrence of Depression and Substance Use by Sexual Identity"},"xaxis":{"domain":[0,1],"automargin":true,"title":"Mental Health and Substance Use Status","tickangle":-45,"type":"category","categoryorder":"array","categoryarray":["Both MDE & Substance","MDE Only","Neither","Substance Only"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Sexual Identity","type":"category","categoryorder":"array","categoryarray":["Heterosexual","Lesbian/Gay","Bisexual","Unknown/Refused"]},"scene":{"zaxis":{"title":"prevalence"}},"hovermode":"closest","showlegend":false,"legend":{"yanchor":"top","y":0.5}},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"colorbar":{"title":"Prevalence (%)","ticklen":2,"len":0.5,"lenmode":"fraction","y":1,"yanchor":"top"},"colorscale":[["0","rgba(247,251,255,1)"],["0.0416666666666667","rgba(237,244,251,1)"],["0.0833333333333333","rgba(227,237,247,1)"],["0.125","rgba(217,230,243,1)"],["0.166666666666667","rgba(207,223,238,1)"],["0.208333333333333","rgba(197,216,234,1)"],["0.25","rgba(187,208,230,1)"],["0.291666666666667","rgba(177,201,226,1)"],["0.333333333333333","rgba(167,194,222,1)"],["0.375","rgba(157,187,218,1)"],["0.416666666666667","rgba(147,180,214,1)"],["0.458333333333333","rgba(137,173,210,1)"],["0.5","rgba(128,166,206,1)"],["0.541666666666667","rgba(118,159,201,1)"],["0.583333333333333","rgba(108,152,197,1)"],["0.625","rgba(98,145,193,1)"],["0.666666666666667","rgba(88,138,189,1)"],["0.708333333333333","rgba(78,131,185,1)"],["0.75","rgba(68,123,181,1)"],["0.791666666666667","rgba(58,116,177,1)"],["0.833333333333333","rgba(48,109,172,1)"],["0.875","rgba(38,102,168,1)"],["0.916666666666667","rgba(28,95,164,1)"],["0.958333333333333","rgba(18,88,160,1)"],["1","rgba(8,81,156,1)"]],"showscale":true,"x":["Neither","MDE Only","Substance Only","Both MDE & Substance","Neither","MDE Only","Substance Only","Both MDE & Substance","Neither","MDE Only","Substance Only","Both MDE & Substance"],"y":["Heterosexual","Heterosexual","Heterosexual","Heterosexual","Lesbian/Gay","Lesbian/Gay","Lesbian/Gay","Lesbian/Gay","Bisexual","Bisexual","Bisexual","Bisexual"],"z":[39.47550337056137,4.7570890998048787,46.53129978281806,9.2361077468158985,1.3087023851248145,0.57256633633063603,2.241306860597815,1.0056908146605053,4.3881389106576858,2.7662697045683147,8.1022797231603416,6.7922282578920123],"text":["39.5%","4.8%","46.5%","9.2%","1.3%","0.6%","2.2%","1%","4.4%","2.8%","8.1%","6.8%"],"hovertemplate":"<b>%{y}<\/b><br> Status: %{x}<br> Prevalence: %{z:.1f}% <extra><\/extra>","type":"heatmap","xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>The interactive heatmap reveals striking co-occurrence patterns across sexual identity groups (darker blue = higher prevalence). Heterosexual young adults concentrate in “Neither” (~40%), while bisexual young adults show elevated rates across all risk categories, particularly “Both MDE &amp; Substance.” Lesbian/gay young adults demonstrate an intermediate pattern with highest prevalence in “Substance Only.” These patterns highlight the disproportionate burden of co-occurring conditions among sexual minority young adults, particularly bisexual individuals, underscoring the need for integrated treatment approaches.</p>
+<p><strong>Figure 5. Stacked Distribution of Co-occurrence Patterns</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-a91c4ca98f559e2f0414" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-a91c4ca98f559e2f0414">{"x":{"visdat":{"1277da78c89":["function () ","plotlyVisDat"]},"cur_data":"1277da78c89","attrs":{"1277da78c89":{"x":{},"y":{},"text":{},"textposition":"inside","hovertemplate":"<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","color":{},"colors":["#90EE90","#FFD700","#FFA07A","#FF6B6B"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Co-occurrence Patterns by Sexual Identity"},"xaxis":{"domain":[0,1],"automargin":true,"title":"Sexual Identity","type":"category","categoryorder":"array","categoryarray":["Heterosexual","Lesbian/Gay","Bisexual","Unknown/Refused"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Weighted Percentage (%)"},"barmode":"stack","hovermode":"closest","legend":{"title":{"text":"Co-occurrence Status"}},"showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":["Heterosexual","Lesbian/Gay","Bisexual"],"y":[39.47550337056137,1.3087023851248145,4.3881389106576858],"text":["39.5%","1.3%","4.4%"],"textposition":["inside","inside","inside"],"hovertemplate":["<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"Neither","marker":{"color":"rgba(144,238,144,1)","line":{"color":"rgba(144,238,144,1)"}},"textfont":{"color":"rgba(144,238,144,1)"},"error_y":{"color":"rgba(144,238,144,1)"},"error_x":{"color":"rgba(144,238,144,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Heterosexual","Lesbian/Gay","Bisexual"],"y":[4.7570890998048787,0.57256633633063603,2.7662697045683147],"text":["4.8%","0.6%","2.8%"],"textposition":["inside","inside","inside"],"hovertemplate":["<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"MDE Only","marker":{"color":"rgba(255,215,0,1)","line":{"color":"rgba(255,215,0,1)"}},"textfont":{"color":"rgba(255,215,0,1)"},"error_y":{"color":"rgba(255,215,0,1)"},"error_x":{"color":"rgba(255,215,0,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Heterosexual","Lesbian/Gay","Bisexual"],"y":[46.53129978281806,2.241306860597815,8.1022797231603416],"text":["46.5%","2.2%","8.1%"],"textposition":["inside","inside","inside"],"hovertemplate":["<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"Substance Only","marker":{"color":"rgba(255,160,122,1)","line":{"color":"rgba(255,160,122,1)"}},"textfont":{"color":"rgba(255,160,122,1)"},"error_y":{"color":"rgba(255,160,122,1)"},"error_x":{"color":"rgba(255,160,122,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Heterosexual","Lesbian/Gay","Bisexual"],"y":[9.2361077468158985,1.0056908146605053,6.7922282578920123],"text":["9.2%","1%","6.8%"],"textposition":["inside","inside","inside"],"hovertemplate":["<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>","<b>%{x}<\/b><br> Status: %{fullData.name}<br> Percentage: %{y:.1f}% <extra><\/extra>"],"type":"bar","name":"Both MDE & Substance","marker":{"color":"rgba(255,107,107,1)","line":{"color":"rgba(255,107,107,1)"}},"textfont":{"color":"rgba(255,107,107,1)"},"error_y":{"color":"rgba(255,107,107,1)"},"error_x":{"color":"rgba(255,107,107,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>The stacked bar chart illustrates the distribution of co-occurrence patterns across sexual identity groups. Heterosexual young adults show approximately 40% in the “Neither” category (green), indicating lower overall risk. Sexual minority young adults demonstrate dramatically different patterns: bisexual young adults have the largest proportion experiencing “Both MDE &amp; Substance” (red, approximately 6.8%), while lesbian/gay young adults show minimal “Neither” prevalence with most concentrated in “Substance Only” (orange). These distinct distributions underscore the critical need for integrated treatment approaches tailored to sexual minority populations, particularly bisexual young adults who face the highest burden of co-occurring conditions.</p>
+</section>
+<section id="research-question-3-temporal-trends-2021-2023" class="level3">
+<h3 class="anchored" data-anchor-id="research-question-3-temporal-trends-2021-2023">Research Question 3: Temporal Trends (2021-2023)</h3>
+<section id="trends-in-major-depressive-episode" class="level4">
+<h4 class="anchored" data-anchor-id="trends-in-major-depressive-episode">Trends in Major Depressive Episode</h4>
+<p><strong>Figure 6. Trends in Major Depressive Episode (2021-2023)</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-9470ca050e4f8f25fe04" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-9470ca050e4f8f25fe04">{"x":{"visdat":{"12776aa403f6":["function () ","plotlyVisDat"]},"cur_data":"12776aa403f6","attrs":{"12776aa403f6":{"x":{},"y":{},"mode":"lines+markers","marker":{"size":10},"line":{"width":3},"hovertemplate":"<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","color":{},"colors":["#2E86AB","#A23B72","#F18F01"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Temporal Trends in Past-Year MDE by Sexual Identity"},"xaxi":{"title":"Year","tickmode":"linear","tick0":2021,"dtick":1},"yaxis":{"domain":[0,1],"automargin":true,"title":"Weighted Prevalence (%)"},"hovermode":"closest","legend":{"title":{"text":"Sexual Identity"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"YEAR","type":"category","categoryorder":"array","categoryarray":["2021","2022"]},"showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":["2021","2022"],"y":[13.444195571872875,14.526138716119306],"mode":"lines+markers","marker":{"color":"rgba(46,134,171,1)","size":10,"line":{"color":"rgba(46,134,171,1)"}},"line":{"color":"rgba(46,134,171,1)","width":3},"hovertemplate":["<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>"],"type":"scatter","name":"Heterosexual","textfont":{"color":"rgba(46,134,171,1)"},"error_y":{"color":"rgba(46,134,171,1)"},"error_x":{"color":"rgba(46,134,171,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2021","2022"],"y":[28.658806002778476,32.688251303350476],"mode":"lines+markers","marker":{"color":"rgba(162,59,114,1)","size":10,"line":{"color":"rgba(162,59,114,1)"}},"line":{"color":"rgba(162,59,114,1)","width":3},"hovertemplate":["<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>"],"type":"scatter","name":"Lesbian/Gay","textfont":{"color":"rgba(162,59,114,1)"},"error_y":{"color":"rgba(162,59,114,1)"},"error_x":{"color":"rgba(162,59,114,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2021","2022"],"y":[44.531296250866056,42.291752955534314],"mode":"lines+markers","marker":{"color":"rgba(241,143,1,1)","size":10,"line":{"color":"rgba(241,143,1,1)"}},"line":{"color":"rgba(241,143,1,1)","width":3},"hovertemplate":["<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>"],"type":"scatter","name":"Bisexual","textfont":{"color":"rgba(241,143,1,1)"},"error_y":{"color":"rgba(241,143,1,1)"},"error_x":{"color":"rgba(241,143,1,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>From 2021 to 2022, MDE prevalence trends diverged by sexual identity. Bisexual young adults showed a modest decline (44.5% to 42.5%), while lesbian/gay young adults increased (29% to 33%), and heterosexual young adults remained stable (13.5% to 14.5%). Despite these fluctuations, substantial disparities persisted, with bisexual young adults consistently experiencing MDE at approximately three times the rate of heterosexual peers, indicating that fundamental mental health inequities remain largely unchanged.</p>
+</section>
+<section id="trends-in-substance-use" class="level4">
+<h4 class="anchored" data-anchor-id="trends-in-substance-use">Trends in Substance Use</h4>
+<p><strong>Figure 7. Trends in Any Past-Month Substance Use (2021-2023)</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-e4650476120c7dbef8bf" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-e4650476120c7dbef8bf">{"x":{"visdat":{"127739056ab3":["function () ","plotlyVisDat"]},"cur_data":"127739056ab3","attrs":{"127739056ab3":{"x":{},"y":{},"mode":"lines+markers","marker":{"size":10},"line":{"width":3},"hovertemplate":"<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","color":{},"colors":["#2E86AB","#A23B72","#F18F01"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"Temporal Trends in Any Substance Use by Sexual Identity"},"xaxis":{"domain":[0,1],"automargin":true,"title":"Year","tickmode":"linear","tick0":2021,"dtick":1,"type":"category","categoryorder":"array","categoryarray":["2021","2022"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Weighted Prevalence (%)"},"hovermode":"closest","legend":{"title":{"text":"Sexual Identity"}},"showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":["2021","2022"],"y":[56.991211786868554,54.579402039026178],"mode":"lines+markers","marker":{"color":"rgba(46,134,171,1)","size":10,"line":{"color":"rgba(46,134,171,1)"}},"line":{"color":"rgba(46,134,171,1)","width":3},"hovertemplate":["<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>"],"type":"scatter","name":"Heterosexual","textfont":{"color":"rgba(46,134,171,1)"},"error_y":{"color":"rgba(46,134,171,1)"},"error_x":{"color":"rgba(46,134,171,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2021","2022"],"y":[60.104006053395331,66.217521135944324],"mode":"lines+markers","marker":{"color":"rgba(162,59,114,1)","size":10,"line":{"color":"rgba(162,59,114,1)"}},"line":{"color":"rgba(162,59,114,1)","width":3},"hovertemplate":["<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>"],"type":"scatter","name":"Lesbian/Gay","textfont":{"color":"rgba(162,59,114,1)"},"error_y":{"color":"rgba(162,59,114,1)"},"error_x":{"color":"rgba(162,59,114,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2021","2022"],"y":[64.714285907742166,70.100380872311121],"mode":"lines+markers","marker":{"color":"rgba(241,143,1,1)","size":10,"line":{"color":"rgba(241,143,1,1)"}},"line":{"color":"rgba(241,143,1,1)","width":3},"hovertemplate":["<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>","<b>%{fullData.name}<\/b><br> Year: %{x}<br> Prevalence: %{y:.1f}% <extra><\/extra>"],"type":"scatter","name":"Bisexual","textfont":{"color":"rgba(241,143,1,1)"},"error_y":{"color":"rgba(241,143,1,1)"},"error_x":{"color":"rgba(241,143,1,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>Substance use trends from 2021 to 2022 reveal diverging patterns across sexual identity groups. Both bisexual (64.7% to 70.2%) and lesbian/gay (60.1% to 66.3%) young adults showed increases in any past-month substance use, while heterosexual young adults experienced a slight decline (57.0% to 54.7%). Despite these opposing trajectories, sexual minority young adults maintained consistently higher substance use rates, with bisexual young adults reaching 70% prevalence by 2022. The widening gap between bisexual and heterosexual young adults (from 7.7 to 15.5 percentage points) suggests escalating disparities that warrant urgent policy attention.</p>
+</section>
+</section>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<section id="key-findings" class="level3">
+<h3 class="anchored" data-anchor-id="key-findings">Key Findings</h3>
+<p>This analysis of nationally representative data from NSDUH 2021-2022 reveals substantial and persistent mental health and substance use disparities among LGBTQ+ young adults ages 18-25. Three primary findings emerge:</p>
+<p><strong>First</strong>, bisexual young adults consistently demonstrated the highest burden across all outcomes. Past-year MDE prevalence reached 43.4% among bisexual young adults, which is more than three times the 14% rate observed among heterosexual peers. Lesbian/gay young adults experienced intermediate rates at 30.8%. These striking disparities align with the minority stress framework and existing literature documenting elevated mental health challenges among sexual minorities, with bisexual individuals facing unique stressors from both heterosexual and gay/lesbian communities.</p>
+<p><strong>Second</strong>, substance use patterns revealed pronounced disparities, particularly for alcohol and marijuana. While cigarette use remained relatively low and comparable across groups (10-16%), alcohol use was nearly universal among sexual minority young adults (54-57%) compared to 49% among heterosexual peers. Marijuana use disparities were even more pronounced, with 39.1% of bisexual and 34.1% of lesbian/gay young adults reporting past-month use versus 22.1% of heterosexual young adults. Most strikingly, the distribution of polysubstance use differed dramatically: approximately 60% of heterosexual young adults used no substances, while the vast majority of sexual minority young adults reported at least one substance, with bisexual young adults showing the highest rates of using multiple substances simultaneously.</p>
+<p><strong>Third</strong>, co-occurrence analysis revealed that experiencing both depression and substance use is substantially more common among sexual minority young adults. The heatmap and stacked distribution clearly demonstrate that while 40% of heterosexual young adults experience neither condition, sexual minority young adults, particularly bisexual individuals, show elevated prevalence across all risk categories. Lesbian/gay young adults concentrate primarily in “Substance Only,” while bisexual young adults demonstrate the highest rates of co-occurring conditions. This pattern underscores the critical need for integrated treatment approaches addressing both mental health and substance use concurrently.</p>
+<p><strong>Fourth</strong>, temporal analysis from 2021-2022 reveals concerning diverging trends. While bisexual young adults showed a modest decline in MDE (44.5% to 42.5%), lesbian/gay young adults experienced an increase (29% to 33%). Most alarmingly, substance use disparities widened during this period: bisexual (64.7% to 70.2%) and lesbian/gay (60.1% to 66.3%) young adults showed substantial increases in any substance use, while heterosexual young adults experienced a slight decline (57.0% to 54.7%). The gap between bisexual and heterosexual young adults expanded from 7.7% to 15.5% in just one year, suggesting escalating rather than narrowing disparities.</p>
+</section>
+<section id="policy-and-practice-implications" class="level3">
+<h3 class="anchored" data-anchor-id="policy-and-practice-implications">Policy and Practice Implications</h3>
+<p>These findings have critical implications for healthcare, policy, and education. Healthcare providers must implement routine universal screening for both depression and substance use among young adults, particularly sexual minorities. Given the high co-occurrence rates, identifying one condition should automatically prompt assessment for the other, requiring integrated rather than siloed services that address shared minority stress mechanisms.</p>
+<p>The widening disparities from 2021-2022 are particularly alarming, suggesting current approaches are insufficient. This period includes pandemic recovery and intensifying anti-LGBTQ+ legislation, escalating minority stress. Policy interventions must address structural determinants through anti-discrimination protections, LGBTQ+-affirming healthcare access, and supportive community environments. Schools and universities require comprehensive support systems including affirming mental health services and tailored substance use prevention programs.</p>
+<p>Bisexual young adults showed the highest burden across every outcome yet often face unique discrimination from both heterosexual and gay/lesbian communities. Prevention programs must explicitly address bisexual-specific needs rather than treating all sexual minorities as monolithic.</p>
+</section>
+<section id="future-directions" class="level3">
+<h3 class="anchored" data-anchor-id="future-directions">Future Directions</h3>
+<p>Future research should prioritise three critical areas. First, post-pandemic longitudinal studies following sexual minority young adults would clarify causal relationships between mental health and substance use, examine how disparities evolve across developmental stages, and assess how specific stressors (pandemic isolation, discrimination, legislative changes) impact health trajectories over time. Second, resilience research is essential. While this analysis documents disparities, understanding protective factors like family acceptance, community connectedness, and identity affirmation could inform strengths-based prevention strategies. Third, intervention research represents the most urgent priority. Randomised trials testing LGBTQ+-affirming treatments and integrated mental health-substance use programs are needed immediately, given widening disparities cannot wait for perfect mechanistic understanding.</p>
+<p>Beyond these priorities, future work must address critical gaps. As national surveys expand gender identity measures, examining transgender and nonbinary young adults, who likely face even greater inequities, is essential. Intersectionality research exploring how disparities vary by race/ethnicity, socioeconomic status, and geographic region would enable precisely targeted interventions.</p>
+</section>
+<section id="conclusion" class="level3">
+<h3 class="anchored" data-anchor-id="conclusion">Conclusion</h3>
+<p>This analysis of NSDUH 2021-2022 data reveals substantial and escalating mental health and substance use disparities among LGBTQ+ young adults ages 18-25. Bisexual young adults face particularly severe risks: 43.4% experienced past-year depression and 70% reported past-month substance use by 2022, with the highest co-occurrence rates. The substance use gap between bisexual and heterosexual young adults nearly doubled from 2021 to 2022 (reaching 15.5 percentage points), signaling an urgent public health crisis.</p>
+<p>While 60% of heterosexual young adults experience neither depression nor substance use, the majority of sexual minority young adults experience at least one condition. This stark contrast reveals pervasive health inequities, not isolated problems. The widening disparities suggest that minority stress mechanisms, such as stigma, discrimination, and victimisation, continue to fundamentally undermine LGBTQ+ young adult health despite societal progress.</p>
+<p>Addressing these inequities requires comprehensive action across healthcare, education, policy, and community systems. Integrated screening and treatment, LGBTQ+-affirming services, anti-discrimination protections, and supportive environments are essential infrastructure, not optional enhancements. This population-based analysis provides crucial evidence to guide policy action and resource allocation supporting LGBTQ+ young adult mental health and well-being.</p>
+</section>
+<section id="section" class="level3">
+<h3 class="anchored" data-anchor-id="section"></h3>
+<p>Work Cited</p>
+<ol type="1">
+<li>Centers for Disease Control and Prevention. “Health Disparities Among LGBTQ Youth.” <em>Adolescent and School Health</em>, CDC, 17 Mar.&nbsp;2025, <a href="http://www.cdc.gov/healthy-youth/lgbtq-youth/health-disparities-among-lgbtq-youth.html">www.cdc.gov/healthy-youth/lgbtq-youth/health-disparities-among-lgbtq-youth.html</a>.</li>
+<li>Fish, Jessica N. “Future Directions in Understanding and Addressing Mental Health among LGBTQ Youth.” <em>Journal of Clinical Child &amp; Adolescent Psychology</em>, vol.&nbsp;49, no. 6, 2020, pp.&nbsp;943-56. <em>PMC</em>, doi:10.1080/15374416.2020.1815207.</li>
+<li>Marshal, Michael P., et al.&nbsp;“Sexual Orientation and Adolescent Substance Use: A Meta-Analysis and Methodological Review.” Addiction, vol.&nbsp;103, no. 4, 2008, pp.&nbsp;546-56, doi:10.1111/j.1360-0443.2008.02149.x.</li>
+<li>Nath, Ronita, et al.&nbsp;“2024 U.S. National Survey on the Mental Health of LGBTQ+ Young People.” <em>The Trevor Project</em>, 2024, <a href="http://www.thetrevorproject.org/survey-2024/">www.thetrevorproject.org/survey-2024/</a>.</li>
+<li>“Substance Use Disparities by Sexual Identity.” <em>The Trevor Project</em>, 26 Mar.&nbsp;2020, <a href="http://www.thetrevorproject.org/research-briefs/substance-use-disparities-by-sexual-identity/">www.thetrevorproject.org/research-briefs/substance-use-disparities-by-sexual-identity/</a>.</li>
+</ol>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

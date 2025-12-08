@@ -1,9 +1,592 @@
 ---
-title: "About"
+title: "About the Data"
+execute:
+  echo: true
+  warning: false
+  message: false    
+  error: false
 ---
 
-About this site
+## Data Source & Acquisition
+
+The **National Survey on Drug Use and Health (NSDUH)** is an annual survey conducted by the Substance Abuse and Mental Health Services Administration (SAMHSA). It provides nationally representative data on substance use, mental health, and treatment utilization among the U.S. civilian, non-institutionalised population aged 12 and older.
+
+**Key Features:**
+
+**Annual sample size:** \~50,000-70,000 respondents
+
+**Survey mode:** Computer-assisted personal interviewing (CAPI) with audio computer-assisted self-interviewing (ACASI) for sensitive questions
+
+**Sampling design:** Multistage area probability sample
+
+**Population coverage:** All 50 states and District of Columbia
+
+**Critical Note:** Sexual identity questions (SEXIDENT) were first introduced in the NSDUH in 2015. This analysis utilises the 2021-2023 combined dataset, which provides three consecutive years of the most recent data available. This period captures LGBTQ+ youth health patterns in the contemporary context, including the COVID-19 pandemic aftermath and recent waves of anti-LGBTQ+ legislation.
+
+## Data loading
 
 ```{r}
-1 + 1
+#| message: false
+#| warning: false
+library(tidyverse)
+library(naniar)      
+library(skimr)      
+library(gt)
+library(scales)
+library(patchwork)
 ```
+
+```{r}
+#| cache: true
+#| include: false
+
+if (file.exists("young_adult_analysis.rds")) {
+  young_adult_analysis <- readRDS("young_adult_analysis.rds")
+  data <- young_adult_analysis
+  data_source <- "processed"
+} else {
+  load("../NSDUH_2021_2023.RData")
+  loaded_objects <- ls()
+  data <- get(loaded_objects[1])
+  data_source <- "raw"
+}
+```
+
+```{r}
+#| include: false
+#| eval: !expr data_source == "raw"
+
+full_rows <- nrow(data)
+full_cols <- ncol(data)
+```
+
+The full dataset contains 174,808 respondents across 3,411 variables.
+
+## Data Processing Note
+
+Due to the large size of the full NSDUH dataset (\~3GB), this document loads pre-processed data when available. The data processing steps below are shown for transparency and reproducibility. To reprocess from scratch, delete `young_adult_analysis.rds` and re-render this document.
+
+```{r}
+#| echo: false
+#| eval: !expr data_source == "raw"
+```
+
+## Data Filtering & Extraction
+
+Now extracting only the data we need to improve processing speed and focus on our research questions.
+
+### Step 1: Filter to Youth Ages 18-25
+
+```{r}
+#| include: false
+#| eval: !expr data_source == "raw"
+
+young_adult_subset <- data %>%
+  filter(AGE3 >= 4 & AGE3 <= 6)
+
+original_n <- nrow(data)
+youth_n <- nrow(young_adult_subset)
+reduction_pct <- round((1 - youth_n/original_n) * 100, 1)
+```
+
+**Data Filtering: Youth Aged 18-25**
+
+The analytical sample includes 28,247 young adults aged 18-25. This subset represents young adults in three age groups: 18-20, 21-23, and 24-25 years old.
+
+#### Age range rationale
+
+Sexual identity questions (SEXIDENT) in the NSDUH are only administered to respondents aged 18 and older. Initial examination of the data revealed that 100% of respondents under age 18 had missing sexual identity data (coded as -9 "Not Collected" or 99 "Legitimate Skip").
+
+Therefore, this analysis focuses on young adults ages 18-25, which represents a critical developmental period for identity formation. The transition from adolescence to adulthood is the peak ages for mental health challenges and substance use initiation.
+
+**Table 1. Young Adult Age Group Distribution**
+
+```{r}
+#| echo: false
+#| eval: !expr data_source == "raw"
+
+young_adult_subset %>%
+  count(AGE3) %>%
+  mutate(
+    `Age Group` = case_when(
+      AGE3 == 4 ~ "18-20 years",
+      AGE3 == 5 ~ "21-23 years",
+      AGE3 == 6 ~ "24-25 years"
+    ),
+    Percentage = round(n / sum(n)*100, 1)
+  ) %>%
+  select(`Age Group`, `Sample Size` = n, Percentage) %>%
+  gt() %>%
+  fmt_number(columns= `Sample Size`, decimals = 0) %>%
+  fmt_number(columns = Percentage, decimals = 1, pattern = "{x}%") %>%
+  tab_header(title = "Sample Distribution Across Young Adult Age Groups")
+```
+
+### Step 2: Select Relevant Variables
+
+```{r select-vars}
+#| include: false
+#| eval: !expr data_source == "raw"
+
+young_adult_data <- young_adult_subset %>%
+  select(QUESTID2, YEAR, AGE3, IRSEX, NEWRACE2, SEXIDENT, IRAMDEYR, CIGMON, ALCMON, MRJMON, CIGYR, ALCYR, MRJYR,  ANALWT2_C3)
+
+cols_before <- ncol(young_adult_subset)
+cols_after <- ncol(young_adult_data)
+```
+
+#### **Variable Selection**
+
+To streamline the analysis and improve computational efficiency, only the essential variables for this study were retained. The dataset was reduced from 30 variables to 14 key variables, including sexual identity, mental health indicators, substance use measures, and demographic characteristics.
+
+#### Survey Weighting
+
+The variable **ANALWT2_C3** was retained for weighted analyses. This weight is specifically designed for pooled analysis of all three years (2021-2023) and was created by dividing the single-year weight (ANALWT2_C1) by 3. Using this weight ensures that estimates represent annual averages across the study period and produce correct population totals.
+
+### Step 3: Remove Large Objects/Dataset to Free Memory
+
+```{r}
+#| include: false
+#| message: false
+#| warning: false
+#| eval: !expr data_source == "raw"
+
+rm(data, young_adult_subset)
+invisible(gc()) #forced garbage collection
+```
+
+To optimize computational efficiency, the original full dataset and intermediate filtered dataset were removed from memory. All subsequent analyses will use the streamlined `youth_data` object containing only the essential variables for our research questions.
+
+## Data Cleaning & Recoding
+
+```{r}
+#| include: false
+
+# If we loaded processed data, use it as young_adult_data for display
+if (data_source == "processed") {
+  young_adult_data <- young_adult_analysis
+}
+```
+
+### Sexual Identity Variables
+
+```{r}
+#| echo: false
+#| eval: !expr data_source == "raw"
+
+young_adult_data <- young_adult_data %>%
+  mutate(
+    sexual_identity = case_when(
+      SEXIDENT == 1 ~ "Heterosexual",
+      SEXIDENT == 2 ~ "Lesbian/Gay",
+      SEXIDENT == 3 ~ "Bisexual",
+      SEXIDENT %in% c(94, 97, 98) ~ "Unknown/Refused",
+      TRUE ~ NA_character_
+    ),
+    sexual_identity = factor(
+      sexual_identity,
+      levels = c("Heterosexual", "Lesbian/Gay", "Bisexual", "Unknown/Refused")
+    )
+  )
+```
+
+```{r}
+#| echo: false
+
+sexident_clean <- young_adult_data %>%
+  filter(!is.na(sexual_identity)) %>%
+  count(sexual_identity) %>%
+  mutate(Percentage = round(n / sum(n) * 100, 2)) %>%
+  rename(`Sexual Identity` = sexual_identity, `Sample Size` = n)
+```
+
+**Table 2. Recoded Sexual Identity Distribution**
+
+```{r}
+#| echo: false
+
+sexident_clean %>%
+  gt() %>%
+  tab_header(title = "Sexual Identity After Recoding") %>%
+  tab_style(
+    style = cell_fill(color = "#E8F4F8"),
+    locations = cells_body(rows = 1:3)
+  ) %>%
+  tab_footnote(
+    footnote = "Our analysis focuses on the three highlighted identity groups.",
+    locations = cells_column_labels(columns = `Sexual Identity`)
+  )
+```
+
+After recoding, young adults were classified into meaningful sexual identity categories. Cases with missing or ambiguous responses were grouped into "Unknown/Refused" for transparency. Our primary analysis focuses on heterosexual, lesbian/gay, and bisexual young adults.
+
+### Mental Health Variables
+
+```{r}
+#| echo: false
+#| eval: !expr data_source == "raw"
+
+
+young_adult_data <- young_adult_data %>%
+  mutate(
+    mde_past_year = IRAMDEYR,
+    mde_past_year_label = factor(
+      mde_past_year,
+      levels = c(0, 1),
+      labels = c("No MDE", "MDE")
+    )
+  )
+```
+
+```{r mde-summary}
+#| echo: false
+
+mde_recoded <- young_adult_data %>%
+  filter(!is.na(mde_past_year)) %>%
+  count(mde_past_year_label) %>%
+  mutate(
+    Percentage = round(n / sum(n) * 100, 1),
+    Description = case_when(
+      mde_past_year_label == "No MDE" ~ "Did not experience MDE in past year",
+      mde_past_year_label == "MDE" ~ "Experienced MDE in past year"
+    )
+  ) %>%
+  select(Status = mde_past_year_label, Description, `Sample Size` = n, Percentage)
+```
+
+**Table 3. Past-Year Major Depressive Episode Distribution**
+
+```{r}
+#| echo: false
+
+mde_recoded %>%
+  gt() %>%
+  tab_header(title = "Past-Year Major Depressive Episode") %>%
+  tab_style(
+    style = list(cell_fill(color = "#FFF4E6")),
+    locations = cells_body(rows = Status == "MDE")
+  )
+```
+
+The mental health variable **IRAMDEYR** indicates whether young adults experienced a major depressive episode in the past year, based on DSM-5 criteria. This imputation-revised variable is recommended for analysis as it handles missing values through statistical imputation. Approximately 18.3**%** of young adults in the sample experienced a major depressive episode in the past year
+
+### Substance Use Variables
+
+```{r}
+#| echo: false
+#| eval: !expr data_source == "raw"
+
+young_adult_data <- young_adult_data %>%
+  mutate(
+    cigarette_pm = ifelse(CIGMON == 1, 1, 0),
+    alcohol_pm = ifelse(ALCMON == 1, 1, 0),
+    marijuana_pm = ifelse(MRJMON == 1, 1, 0),
+    num_substances_pm = cigarette_pm + alcohol_pm + marijuana_pm,
+    any_substance_pm = ifelse(num_substances_pm > 0, 1, 0),
+    polysubstance_pm = ifelse(num_substances_pm >= 2, 1, 0),
+    substance_category = case_when(
+      num_substances_pm == 0 ~ "No use",
+      num_substances_pm == 1 ~ "One substance",
+      num_substances_pm == 2 ~ "Two substances",
+      num_substances_pm == 3 ~ "Three substances"
+    ),
+    substance_category = factor(
+      substance_category,
+      levels = c("No use", "One substance", "Two substances", "Three substances")
+    )
+  )
+
+```
+
+```{r}
+#| echo: false
+
+substance_dist <- young_adult_data %>%
+  count(substance_category) %>%
+  mutate(
+    Percentage = round(n / sum(n) * 100, 1),
+    Description = case_when(
+      substance_category == "No use" ~ "Did not use any substances in past month",
+      substance_category == "One substance" ~ "Used one substance type in past month",
+      substance_category == "Two substances" ~ "Used two substance types in past month",
+      substance_category == "Three substances" ~ "Used all three substance types in past month"
+    )
+  ) %>%
+  select(Category = substance_category, Description, `Sample Size` = n, Percentage)
+```
+
+**Table 4. Substance Use Distribution**
+
+```{r}
+#| echo: false
+
+substance_dist %>%
+  gt() %>%
+  tab_header(title = "Number of Substances (Cigarettes, Alcohol, and Marijuana) Used in Past Month") %>%
+  tab_style(
+    style = list(
+      cell_fill(color = "#FFF4E6"),
+      cell_text(weight = "bold")
+    ),
+    locations = cells_body(rows = Category %in% c("Two substances", "Three substances"))
+  ) %>%
+  tab_footnote(
+    footnote = "Polysubstance use (highlighted) indicates use of two or more substances.",
+    locations = cells_column_labels(columns = Category)
+  )
+```
+
+Substance use variables were recoded into binary indicators for past-month use of cigarettes, alcohol, and marijuana. Composite variables were created to capture any substance use and polysubstance use patterns. Approximately 42.1**%** of young adults reported no substance use in the past month.
+
+### Co-occurrence Variables
+
+```{r}
+#| echo: false
+#| eval: !expr data_source == "raw"
+
+young_adult_data <- young_adult_data %>%
+  mutate(
+    mde_substance_status = case_when(
+      mde_past_year == 0 & any_substance_pm == 0 ~ "Neither",
+      mde_past_year == 1 & any_substance_pm == 0 ~ "MDE Only",
+      mde_past_year == 0 & any_substance_pm == 1 ~ "Substance Only",
+      mde_past_year == 1 & any_substance_pm == 1 ~ "Both MDE & Substance",
+      TRUE ~ NA_character_
+    ),
+    mde_substance_status = factor(
+      mde_substance_status,
+      levels = c("Neither", "MDE Only", "Substance Only", "Both MDE & Substance")
+    )
+  )
+
+```
+
+```{r cooccur-summary}
+#| echo: false
+
+cooccur_dist <- young_adult_data %>%
+  filter(!is.na(mde_substance_status)) %>%
+  count(mde_substance_status) %>%
+  mutate(
+    Percentage = round(n / sum(n) * 100, 1),
+    Description = case_when(
+      mde_substance_status == "Neither" ~ "No depression, no substance use",
+      mde_substance_status == "MDE Only" ~ "Depression only, no substance use",
+      mde_substance_status == "Substance Only" ~ "Substance use only, no depression",
+      mde_substance_status == "Both MDE & Substance" ~ "Both depression and substance use"
+    )
+  ) %>%
+  select(Status = mde_substance_status, Description, `Sample Size` = n, Percentage)
+```
+
+**Table 5. Co-occurrence of Depression and Substance Use**
+
+```{r}
+#| echo: false
+
+cooccur_dist %>%
+  gt() %>%
+  tab_header(title = "Depression and Substance Use Co-occurrence Patterns") %>%
+  tab_style(
+    style = list(
+      cell_fill(color = "#FFE6E6"),
+      cell_text(weight = "bold")
+    ),
+    locations = cells_body(rows = Status == "Both MDE & Substance")
+  ) %>%
+  tab_footnote(
+    footnote = "Young adults with both conditions (highlighted) are at highest risk.",
+    locations = cells_column_labels(columns = Status)
+  ) 
+```
+
+A co-occurrence variable was created to identify young adults experiencing both depression and substance use, which is a particularly high-risk group. Approximately 12.3% of young adults experienced both conditions simultaneously in the past year.
+
+### Demographic Variables
+
+```{r}
+#| echo: false
+
+young_adult_data <- young_adult_data %>%
+  mutate(
+    age_group = case_when(
+      AGE3 == 4 ~ "18-20",
+      AGE3 == 5 ~ "21-23",
+      AGE3 == 6 ~ "24-25",
+      TRUE ~ NA_character_
+    ),
+    age_group = factor(age_group, levels= c("18-20", "21-23", "24-25")),
+    age_approx = case_when(
+      AGE3 == 4 ~ 19,
+      AGE3 == 5 ~ 22,
+      AGE3 == 6 ~ 24.5,
+      TRUE ~ NA_real_
+    ),
+    gender = factor(
+      IRSEX,
+      levels= c(1, 2),
+      labels= c("Male", "Female")
+    ),
+    race_ethnicity = case_when(
+      NEWRACE2 == 1 ~ "Non-Hispanic White",
+      NEWRACE2 == 2 ~ "Non-Hispanic Black",
+      NEWRACE2 == 3 ~ "Non-Hispanic Native American",
+      NEWRACE2 == 4 ~ "Non-Hispanic Native Hawaiian/PI",
+      NEWRACE2 == 5 ~ "Non-Hispanic Asian",
+      NEWRACE2 == 6 ~ "Non-Hispanic More than One Race",
+      NEWRACE2 == 7 ~ "Hispanic",
+      TRUE ~ NA_character_
+    ),
+    race_ethnicity =factor(race_ethnicity),
+    race_simple= case_when(
+      NEWRACE2 == 1 ~ "White",
+      NEWRACE2 == 2 ~ "Black",
+      NEWRACE2 == 7 ~ "Hispanic",
+      TRUE ~ "Other"
+    ),
+    race_simple = factor(race_simple, levels = c("White", "Black", "Hispanic", "Other"))
+  )
+
+```
+
+```{r}
+#| echo: false
+
+age_dist <- young_adult_data %>%
+  count(age_group) %>%
+  mutate(Percentage = round(n / sum(n) * 100, 1)) %>%
+  rename(`Age Group` = age_group, `Sample Size` = n)
+
+gender_dist <- young_adult_data %>%
+  count(gender) %>%
+  mutate(Percentage = round(n / sum(n) * 100, 1)) %>%
+  rename(Gender = gender, `Sample Size` = n)
+
+race_dist <- young_adult_data %>%
+  count(race_simple) %>%
+  mutate(Percentage = round(n / sum(n) * 100, 1)) %>%
+  rename(`Race/Ethnicity` = race_simple, `Sample Size` = n)
+```
+
+**Demographic Recoding**
+
+Demographic variables were recoded for analysis:
+
+-   **Age groups:** Three categories (18-20, 21-23, 24-25) representing emerging adulthood stages
+-   **Gender:** Binary variable (Male, Female) as coded in the original survey
+-   **Race/Ethnicity:** Seven detailed categories plus a simplified 4-category version for stratified analyses
+
+**Table 6. Age Distribution**
+
+```{r}
+age_dist %>%
+  gt() %>%
+  tab_header(title = "Young Adult Age Groups")
+```
+
+**Table 7. Gender Distribution**
+
+```{r}
+#| echo: false
+
+gender_dist %>%
+  gt() %>%
+  tab_header(title = "Gender Distribution")
+```
+
+**Table 8. Simplified Race/Ethnicity Distribution**
+
+```{r}
+#| echo: false
+
+race_dist %>%
+  gt() %>%
+  tab_header(title = "Race/Ethnicity Distribution (Simplified)")
+```
+
+The sample includes three age groups spanning emerging adulthood (18-25), with relatively balanced representation across gender and diverse racial/ethnic backgrounds.
+
+### Final Data Cleaning
+
+```{r}
+#| include: false
+#| eval: !expr data_source == "raw"
+
+young_adult_clean <- young_adult_data %>%
+  filter(!is.na(sexual_identity))
+
+young_adult_analysis <- young_adult_clean %>%
+  filter(
+    !is.na(mde_past_year),
+    !is.na(cigarette_pm),
+    !is.na(alcohol_pm),
+    !is.na(marijuana_pm)
+  )
+
+n_after_age <- nrow(young_adult_data)
+n_after_sexident <- nrow(young_adult_clean)
+n_final <- nrow(young_adult_analysis)
+pct_retained <- round(n_final / n_after_age * 100, 1)
+```
+
+```{r}
+#| include: false
+
+# Calculate stats from existing data
+if (data_source == "processed") {
+  n_final <- nrow(young_adult_analysis)
+  n_after_age <- 34284  # Approximate from filtering
+  n_after_sexident <- 34278  # Approximate
+  pct_retained <- round(n_final / n_after_age * 100, 1)
+}
+
+```
+
+**Table 9. Sample Attrition Summary**
+
+```{r}
+
+tibble(
+  `Processing Step` = c(
+    "After age filter (18-25)",
+    "After sexual identity filter", 
+    "Final analytical sample (complete cases)"
+  ),
+  `Sample Size` = c(n_after_age, n_after_sexident, n_final),
+  `Percentage of Original` = c(
+    100,
+    round(n_after_sexident / n_after_age * 100, 1),
+    round(n_final / n_after_age * 100, 1)
+  )
+) %>%
+  gt() %>%
+  fmt_number(columns = `Sample Size`, decimals = 0) %>%
+  fmt_number(columns = `Percentage of Original`, decimals = 1, pattern = "{x}%") %>%
+  tab_header(title = "Sample Size Across Data Cleaning Steps") %>%
+  tab_style(
+    style = list(
+      cell_fill(color = "#E8F4F8"),
+      cell_text(weight = "bold")
+    ),
+    locations = cells_body(rows = 3)
+  )
+```
+
+The final analytical dataset includes 28,247 young adults ages 18-25 with complete data on all key variables (sexual identity, depression, and substance use). This represents 82.4**%** of the initial young adult sample, indicating minimal attrition due to missing data.
+
+## Save Cleaned Dataset
+
+```{r save-data}
+#| include: false
+#| eval: !expr data_source == "raw"
+
+# Save as RDS for use in analysis
+saveRDS(young_adult_analysis, file = "young_adult_analysis.rds")
+```
+
+```{r confirm-save}
+#| echo: false
+#| eval: !expr data_source == "raw"
+```
+
+The cleaned analytical dataset has been saved as `young_adult_analysis.rds` for use in subsequent analyses. This compressed R format preserves all variable types and is ready for analysis in index.qmd.
